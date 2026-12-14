@@ -3,6 +3,7 @@ import SpinningAvatar from "@/components/SpinningAvatar";
 import { FaGithub } from "@react-icons/all-files/fa/FaGithub";
 import { FaLinkedin } from "@react-icons/all-files/fa/FaLinkedin";
 import { IoIosPaper } from "@react-icons/all-files/io/IoIosPaper";
+import { MdApps } from "@react-icons/all-files/md/MdApps";
 import { MdEmail } from "@react-icons/all-files/md/MdEmail";
 import { MdLocationOn } from "@react-icons/all-files/md/MdLocationOn";
 import { MdPhotoCamera } from "@react-icons/all-files/md/MdPhotoCamera";
@@ -42,6 +43,7 @@ function AboutPageInner({ activePage }: { activePage: string | null }) {
   const dimmedClasses = "opacity-30 grayscale";
   const destinations = [
     { id: "resume", href: "/resume", label: "Resume", icon: <IoIosPaper size={16} /> },
+    { id: "apps", href: "/apps", label: "Apps", icon: <MdApps size={16} /> },
     { id: "photography", href: "/photography", label: "Photography", icon: <MdPhotoCamera size={16} /> },
     { id: "support", href: "/support", label: "Support", icon: <FilledCoffeeIcon size={16} /> },
   ];
@@ -159,9 +161,11 @@ export default function Header() {
     ? "photography"
     : router.pathname === "/resume"
       ? "resume"
-      : router.pathname === "/support"
-        ? "support"
-        : null;
+      : router.pathname === "/apps"
+        ? "apps"
+        : router.pathname === "/support"
+          ? "support"
+          : null;
 
   const firstSegment = router.pathname.split('/').filter(Boolean)[0];
   const routeLabel = isHome

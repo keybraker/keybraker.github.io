@@ -3,6 +3,7 @@ import MyWords from "@/components/myWords";
 import Seo from "@/components/Seo";
 import { FaHeart } from "@react-icons/all-files/fa/FaHeart";
 import { IoIosPaper } from "@react-icons/all-files/io/IoIosPaper";
+import { MdApps } from "@react-icons/all-files/md/MdApps";
 import { MdPhotoCamera } from "@react-icons/all-files/md/MdPhotoCamera";
 import Link from "next/link";
 
@@ -30,6 +31,18 @@ export default function Home() {
               description="My work, in my own code"
               colour="cyan"
               icon={<IoIosPaper size="26px" />}
+            />
+          </Link>
+
+          <Link
+            href="/apps"
+            className="group w-full h-full"
+          >
+            <Card
+              title="Apps"
+              description="My side projects, shipped"
+              colour="purple"
+              icon={<MdApps size="26px" />}
             />
           </Link>
 
