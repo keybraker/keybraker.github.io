@@ -27,6 +27,7 @@ type App = {
   description: string;
   colour: CardColour;
   links: AppLink[];
+  upcoming?: boolean;
 };
 
 const linkIcons: Record<LinkIcon, ReactNode> = {
@@ -127,6 +128,15 @@ const apps: App[] = [
       },
     ],
   },
+  {
+    id: "coming-next",
+    name: "Coming next",
+    tagline: "",
+    description: "",
+    colour: "yellow",
+    links: [],
+    upcoming: true,
+  },
 ];
 
 const appsJsonLd = {
@@ -137,12 +147,14 @@ const appsJsonLd = {
   url: `${SITE_URL}/apps`,
   mainEntity: {
     "@type": "ItemList",
-    itemListElement: apps.map((app, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: app.name,
-      url: app.links[0].href,
-    })),
+    itemListElement: apps
+      .filter((app) => app.links.length > 0)
+      .map((app, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: app.name,
+        url: app.links[0].href,
+      })),
   },
 };
 
@@ -199,14 +211,27 @@ export default function AppsPage() {
                 <h2 className="text-3xl font-extrabold leading-tight text-tsiakkas-dark">
                   {app.name}
                 </h2>
-                <p className="mt-2 text-lg font-semibold text-tsiakkas-dark/80">
-                  {app.tagline}
-                </p>
+                {app.tagline && (
+                  <p className="mt-2 text-lg font-semibold text-tsiakkas-dark/80">
+                    {app.tagline}
+                  </p>
+                )}
               </div>
 
-              <p className="text-md font-medium leading-relaxed text-tsiakkas-dark/70">
-                {app.description}
-              </p>
+              {app.upcoming ? (
+                <div className="flex min-h-40 flex-1 items-center justify-center">
+                  <span
+                    className="select-none font-bold text-[10rem] leading-none text-black sm:text-[12rem]"
+                    aria-hidden="true"
+                  >
+                    ?
+                  </span>
+                </div>
+              ) : (
+                <p className="text-md font-medium leading-relaxed text-tsiakkas-dark/70">
+                  {app.description}
+                </p>
+              )}
 
               <div className="mt-auto flex flex-wrap gap-3 pt-1">
                 {app.links.map((link) => (
