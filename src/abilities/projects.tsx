@@ -4,6 +4,18 @@ import { ShowcaseType } from "@/types/showcase";
 
 const projects: ShowcaseType[] = [
   {
+    start: new Date("2024-03-16"),
+    end: null,
+    title: createLinkDiv("https://sinemas.gr", "sinemas.gr"),
+    info: "A cinema aggregator website for all of Greece.",
+    position: '',
+    technologies: [createLinkDiv("https://nextjs.org/", "Next.js"),
+    createLinkDiv(
+      "https://tailwindcss.com",
+      "Tailwind"
+    )],
+  },
+  {
     start: new Date("2023-08-01"),
     end: null,
     title:
@@ -58,10 +70,10 @@ const projects: ShowcaseType[] = [
     ],
   },
   {
-    start: new Date("2024-03-16"),
+    start: new Date("2026-12-28"),
     end: null,
-    title: createLinkDiv("https://sinemas.gr", "sinemas.gr"),
-    info: "A cinema aggregator website for all of Greece.",
+    title: createLinkDiv("https://www.noisysofa.app/", "noisysofa.app"),
+    info: "Party games to light up the sofa!",
     position: '',
     technologies: [createLinkDiv("https://nextjs.org/", "Next.js"),
     createLinkDiv(

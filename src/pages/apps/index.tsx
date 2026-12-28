@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
 
 const title = "Apps — Ioannis Tsiakkas";
 const description =
-  "Apps and side projects by Ioannis Tsiakkas: sinemas.gr, reSkroutzed, salaryzer.com and anamnesis.page.";
+  "Apps and side projects by Ioannis Tsiakkas: sinemas.gr, reSkroutzed, salaryzer.com, anamnesis.page and noisysofa.app.";
 
 type LinkIcon = "external" | "chrome" | "firefox" | "github";
 
@@ -75,6 +75,22 @@ const apps: App[] = [
         label: "GitHub",
         href: "https://github.com/keybraker/skroutz-sponsored-flagger",
         icon: "github",
+        primary: true,
+      },
+    ],
+  },
+  {
+    id: "noisysofa",
+    name: "noisysofa.app",
+    tagline: "Party games to light up the sofa!",
+    description:
+      "Party games for one big screen and everyone's phones. Host a shared game session and let players join from their own devices.",
+    colour: "pink",
+    links: [
+      {
+        label: "Visit noisysofa.app",
+        href: "https://www.noisysofa.app/",
+        icon: "external",
         primary: true,
       },
     ],
