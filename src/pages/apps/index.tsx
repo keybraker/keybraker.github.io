@@ -37,6 +37,37 @@ const linkIcons: Record<LinkIcon, ReactNode> = {
   github: <FaGithub size="16px" aria-hidden="true" />,
 };
 
+const storeBadges: Partial<Record<LinkIcon, { src: string; alt: string }[]>> = {
+  chrome: [
+    {
+      src: "https://img.shields.io/chrome-web-store/users/amglnkndjeoojnjjeepeheobhneeogcl",
+      alt: "Chrome Web Store Users",
+    },
+    {
+      src: "https://img.shields.io/chrome-web-store/v/amglnkndjeoojnjjeepeheobhneeogcl",
+      alt: "Chrome Web Store Version",
+    },
+    {
+      src: "https://img.shields.io/chrome-web-store/rating/amglnkndjeoojnjjeepeheobhneeogcl",
+      alt: "Chrome Rating",
+    },
+  ],
+  firefox: [
+    {
+      src: "https://img.shields.io/amo/users/reskroutzed",
+      alt: "Firefox Add-on Users",
+    },
+    {
+      src: "https://img.shields.io/amo/v/reskroutzed",
+      alt: "Firefox Version",
+    },
+    {
+      src: "https://img.shields.io/amo/stars/reskroutzed",
+      alt: "Firefox Rating",
+    },
+  ],
+};
+
 const apps: App[] = [
   {
     id: "sinemas",
@@ -233,10 +264,34 @@ export default function AppsPage() {
                 </p>
               )}
 
-              <div className="mt-auto flex flex-wrap gap-3 pt-1">
-                {app.links.map((link) => (
-                  <LinkButton key={link.href} link={link} />
-                ))}
+              <div className="mt-auto flex flex-col gap-3 pt-1">
+                {app.id === "reskroutzed" && (
+                  <div className="flex flex-wrap items-start gap-4">
+                    {app.links.map((link) => {
+                      const badges = storeBadges[link.icon];
+                      if (!badges) return null;
+                      return (
+                        <div
+                          key={link.href}
+                          className="flex flex-col items-start gap-1"
+                        >
+                          {badges.map((badge) => (
+                            <img
+                              key={badge.src}
+                              src={badge.src}
+                              alt={badge.alt}
+                            />
+                          ))}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-3">
+                  {app.links.map((link) => (
+                    <LinkButton key={link.href} link={link} />
+                  ))}
+                </div>
               </div>
             </article>
           ))}
